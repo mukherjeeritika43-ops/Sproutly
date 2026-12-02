@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sproutly: see your routine grow</title>
+<style>
+:root{--bg:#fbf6f1;--card:#fff;--ink:#2b2226;--mut:#75696d;--ac:#b4456b;--acs:#f8e3ea;--ok:#2f7d5b;--wa:#b7791f;--bd:#eadfd8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171216;--card:#231c22;--ink:#f3eaee;--mut:#a89aa0;--ac:#e57ba0;--acs:#3a2430;--ok:#6fcf9f;--wa:#e8b04a;--bd:#3a3036;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171216;--card:#231c22;--ink:#f3eaee;--mut:#a89aa0;--ac:#e57ba0;--acs:#3a2430;--ok:#6fcf9f;--wa:#e8b04a;--bd:#3a3036;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font:700 28px/1.15 Georgia,"Times New Roman",serif;margin:8px 0}
+h2{font:700 18px Georgia,serif;margin:0 0 10px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:600 15px inherit;cursor:pointer}
+.btn.g{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+.btn.s{padding:7px 14px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--bd);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font:500 14px inherit;cursor:pointer}
+.chip.on{border-color:var(--ac);background:var(--acs);font-weight:600}
+.rate{display:flex;gap:6px;margin:6px 0 14px}
+.rate button{flex:1;padding:10px 0;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);font:600 15px inherit;cursor:pointer}
+.rate button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.big{font:700 44px/1 Georgia,serif;color:var(--ac)}
+.bar{height:10px;border-radius:9px;background:var(--acs);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.tl{display:grid;gap:8px}
+.ph{border:1.5px solid var(--bd);border-radius:12px;padding:10px 12px}
+.ph.now{border-color:var(--ac);background:var(--acs)}
+.ph b{font-size:14px}.tag{font-size:11px;background:var(--ac);color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.d{aspect-ratio:1;border-radius:8px;border:1.5px solid var(--bd);background:var(--card);color:var(--mut);font-size:11px;cursor:pointer;padding:0}
+.d.on{background:var(--ok);border-color:var(--ok);color:#fff}.d:disabled{opacity:.3;cursor:default}
+.v{border-left:5px solid var(--ac)}.v.ok{border-color:var(--ok)}.v.wa{border-color:var(--wa)}
+.imgs{display:flex;gap:10px}.imgs figure{margin:0;flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.imgs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ov{overflow-x:auto}
+svg text{fill:var(--mut);font-size:10px}
+a{color:var(--ac)}
+.hero{text-align:center;padding:18px 0 6px}
+.plant{font-size:84px;line-height:1;display:inline-block;animation:gr 1.2s ease-out both,fl 4s ease-in-out 1.2s infinite}
+.brand{font:700 15px Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-top:6px}
+.wk{display:grid;gap:8px;margin:10px 0}.wk div{display:flex;gap:10px;align-items:center;border-radius:12px;background:var(--acs);padding:10px 12px;font-size:14px}.wk b{min-width:64px;color:var(--ac)}
+@keyframes gr{from{transform:scale(.2) translateY(30px);opacity:0}60%{transform:scale(1.2)}to{transform:scale(1);opacity:1}}
+@keyframes fl{50%{transform:translateY(-6px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.plant{animation:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:8px 0;margin-bottom:6px;border-bottom:1px solid var(--bd)}
+.lg{font:700 19px Georgia,serif;color:var(--ink);text-decoration:none}
+</style></head><body><main id="app"></main>
+<script>
+const K='gt_progress_v1';
+const C={
+hair:{n:'Hair fall',w:12,prods:['Hair Growth Serum','Hair Gummies','Other haircare'],m:['Hair fall while combing or washing','How your hair and scalp feel','Visible thinning (parting, hairline)'],lo:['A lot','Not great','Fine, no thinning'],
+ph:[[1,2,'Settling in','Nothing visible yet, and that is normal. Hair grows in cycles, so changes take time to surface.'],[3,4,'The doubt zone','This is where most people want to quit. Shedding can look unchanged. Keep going and keep logging.'],[5,8,'Early signals','You might notice a little less hair in the comb or drain. Still early, so do not judge yet.'],[9,12,'Evaluation window','Compare with your baseline now. Visible change is most likely to show here.']]},
+acne:{n:'Acne and oily skin',w:8,prods:['Salicylic Acid Face Wash','Other skincare','Spot treatment'],m:['Number and severity of breakouts','Oiliness through the day','Marks and texture'],lo:['Many','Quite oily','Rough, marked'],
+ph:[[1,1,'Settling in','Skin is adjusting. A few extra breakouts early on can happen and usually pass.'],[2,3,'Ups and downs','Good days and bad days are normal. Judge by the weekly trend, not by one day.'],[4,6,'Early signals','Fewer new breakouts and less oil are the first things to show.'],[7,8,'Evaluation window','Compare with your baseline. Lasting change shows over weeks, not days.']]},
+pig:{n:'Pigmentation and dull skin',w:12,prods:['Pigmentation or brightening serum','Sunscreen','Other skincare'],m:['How dark the patches look','Evenness of skin tone','Overall glow'],lo:['Very dark','Patchy','Even and bright'],
+ph:[[1,3,'Settling in','Pigment fades slowly. You are unlikely to see anything yet, and that is expected.'],[4,6,'Quiet progress','Changes are too small to notice day to day. Your photos and ratings will show them.'],[7,9,'Early signals','Patches may look slightly lighter, especially in the same light as your baseline photo.'],[10,12,'Evaluation window','Compare with your baseline. Sun protection matters a lot for pigmentation.']]},
+body:{n:'Body care',w:6,prods:['Body lotion or wash','Body scrub','Sunscreen','Other body care'],m:['Dryness or roughness','Tan or uneven tone','How your skin feels overall'],lo:['Very dry','Very uneven','Rough'],
+ph:[[1,1,'Settling in','Your skin is getting used to the routine. Moisture shows first, tone changes come later.'],[2,3,'Early comfort','Softer, less tight skin is the first thing most people notice.'],[4,5,'Tone starts to shift','Tan and unevenness fade slowly. Compare with your baseline photo in the same light.'],[6,6,'Evaluation window','Compare with your baseline. Sunscreen use makes a big difference to tan.']]},
+supp:{n:'Supplements and wellness',w:12,prods:['Multivitamin or gummies','Hair, skin and nails gummies','Other supplements'],m:['Energy through the day','Sleep and mood','Hair, skin and nails overall'],lo:['Drained','Poor','Dull and brittle'],
+ph:[[1,2,'Building up','Supplements work gradually. Taking them daily matters most right now.'],[3,5,'The doubt zone','Many people quit here because nothing feels different. Keep taking them and keep logging.'],[6,8,'Subtle shifts','You may notice small changes in energy or in how your hair and nails feel.'],[9,12,'Evaluation window','Compare with your baseline. If you feel no change after consistent use, ask a doctor whether you need them.']]},
+int:{n:'Intimate and period care',w:8,prods:['Intimate wash','Period comfort products','Other intimate care'],m:['Comfort and freshness','Itching or irritation (5 = none)','Period discomfort (5 = none)'],lo:['Uncomfortable','Constant','Severe'],
+ph:[[1,2,'Settling in','Keep it gentle and gradual. Stop using a product if anything stings or itches.'],[3,4,'Finding your rhythm','Track across a full cycle, since comfort changes through the month.'],[5,6,'Early signals','You may notice steadier comfort. Compare on the same days of your cycle.'],[7,8,'Evaluation window','Compare with your baseline. Ongoing itching, odour, pain or unusual discharge need a doctor, not a product.']]}};
+let S=null,ALL=null,D={c:null,p:[],b:[0,0,0],photo:null},F={m:[0,0,0],ir:false,photo:null},ci=false;
+try{ALL=JSON.parse(localStorage.getItem(K));if(ALL&&ALL.c)ALL={tracks:[ALL],cur:0};S=ALL&&ALL.tracks[ALL.cur]||null;if(!S)ALL=null}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(ALL))}catch(e){}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const today=()=>iso(new Date());
+const dayOf=s=>Math.round((new Date(today())-new Date(s))/864e5)+1;
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const nav=()=>`<div class="nav"><a href="#" class="lg" onclick="go('welcome');return false">🌱 Sproutly</a>${S?`<button class="btn s g" onclick="go('app')">My routines</button>`:''}</div>`;
+const $=h=>document.getElementById('app').innerHTML=nav()+h;
+
+function photo(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=360/Math.max(im.width,im.height,360),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.6))};im.src=r.result};r.readAsDataURL(file)}
+function rateRow(lab,lo,val,fn){return `<p><b>${lab}</b></p><div class="rate">${[1,2,3,4,5].map(i=>`<button class="${val==i?'on':''}" onclick="${fn}(${i})">${i}</button>`).join('')}</div>`}
+
+function welcome(){$(`<div class="hero"><div class="plant" aria-hidden="true">🌱</div><div class="brand">Sproutly</div><h1>Good things take time. We’ll keep count.</h1>
+<p>A friendly companion for your Be Bodywise routine. It helps you tell whether your hair, skin, body or supplement routine is working, without quitting before the results show up.</p>
+<p class="mut">💇 Hair · 🧴 Skin · 🛁 Body · 💊 Supplements · 🌸 Intimate care. Track one routine or all of them.</p>
+<div class="row" style="justify-content:center;margin:14px 0">${S?`<button class="btn" onclick="go('app')">Continue to my routines →</button><button class="btn g" onclick="go('setup')">Add a routine</button>`:`<button class="btn" onclick="go('setup')">Plant my baseline 🌱</button><button class="btn g" onclick="demo()">Peek at a sample garden</button>`}</div></div>
+<div class="card"><h2>The honest story of a routine</h2><div class="wk"><div><b>Week 1</b>Nothing happens. Totally normal 🙂</div><div><b>Week 4</b>Still nothing? Hang in there. This is where most people quit 😬</div><div><b>Week 10</b>Wait, is that… progress? 👀</div></div><p class="mut">Sproutly keeps you company through the quiet middle.</p></div>
+<div class="card"><p class="mut">Myth or fact?</p><h2 id="mq">${M[0][0]}</h2><p id="ma" class="mut">Tap below to find out.</p><button class="btn s g" onclick="myth()">Reveal and next</button></div>
+<div class="card"><h2>How it works</h2><p>1. Record where you start (ratings and an optional photo).<br>2. See a realistic timeline for your concern.<br>3. Tick off each day you use your routine.<br>4. Do a short weekly check-in and get an honest read on progress.</p>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="go('setup')">Start my baseline</button><button class="btn g" onclick="demo()">Try with sample data</button></div></div>
+<p class="mut">Everything stays on your device. No account and no personal details needed. General guidance only, not medical advice.</p>`)}
+
+const M=[['“If I don’t see a change in 2 weeks, it’s not working.”','Myth. Hair and skin change slowly, so many routines need 8-12 weeks before you can judge them fairly.'],['“Some days my skin is great and some days awful, so I can’t tell anything.”','Fact, and that’s normal. Track a weekly trend instead of judging one day.'],['“I don’t need a before photo, I’ll remember how it was.”','Myth. Memory is a poor measuring tape. A baseline photo and ratings make slow change visible.'],['“Skipping a few days won’t matter.”','Mostly myth. Gaps blur results, which is why Sproutly tracks consistency too.']];let mi=0;
+function myth(){const a=document.getElementById('ma');if(a.dataset.s!=='1'){a.textContent=M[mi][1];a.dataset.s='1';return}mi=(mi+1)%M.length;document.getElementById('mq').textContent=M[mi][0];a.textContent='Tap below to find out.';a.dataset.s=''}
+function setup(){const c=D.c&&C[D.c];$(`<p><a href="#" onclick="go('${ALL?'app':'welcome'}');return false">← ${ALL?'Back to my routines':'Back to home'}</a></p><h1>Set your starting point</h1><p class="mut">Takes about a minute. Your baseline is what lets you see change later.</p>
+<div class="card"><h2>1. What are you working on?</h2><div class="chips">${Object.keys(C).filter(k=>!(ALL&&ALL.tracks.some(t=>t.c==k))).map(k=>`<button class="chip ${D.c==k?'on':''}" onclick="D.c='${k}';D.p=[];setup()">${C[k].n}</button>`).join('')}</div></div>
+${c?`<div class="card"><h2>2. Which products are you using?</h2><div class="chips">${c.prods.map(p=>`<button class="chip ${D.p.includes(p)?'on':''}" onclick="tp('${p}')">${p}</button>`).join('')}</div></div>
+<div class="card"><h2>3. How are things today?</h2><p class="mut">1 is the hardest, 5 is the best. Be honest, this is only for you.</p>
+${c.m.map((m,i)=>rateRow(m,c.lo,D.b[i],`sb.bind(null,${i})`)+`<div class="scale" style="margin-top:-8px;margin-bottom:12px"><span>1 ${c.lo[i]}</span><span>5 Best</span></div>`).join('')}
+<h2 style="margin-top:8px">4. Baseline photo (optional)</h2><p class="mut">Use steady daylight and the same angle each time. The photo is stored only in this browser.</p>
+<input type="file" accept="image/*" onchange="pf(this)">${D.photo?`<p><img src="${D.photo}" alt="Baseline preview" style="width:110px;border-radius:12px"></p>`:''}</div>
+<button class="btn" onclick="begin()">Start my ${c.w}-week journey</button>`:''}`)}
+function tp(p){D.p=D.p.includes(p)?D.p.filter(x=>x!=p):[...D.p,p];setup()}
+function sb(i,v){D.b[i]=v;setup()}
+function pf(el){if(el.files[0])photo(el.files[0],d=>{D.photo=d;setup()})}
+function begin(){if(!D.c||D.b.includes(0)){alert('Please pick a concern and rate all three items.');return}
+ALL=ALL||{tracks:[],cur:0};S={c:D.c,p:D.p,start:today(),base:{m:D.b,photo:D.photo},days:{},checks:[]};ALL.tracks.push(S);ALL.cur=ALL.tracks.length-1;D={c:null,p:[],b:[0,0,0],photo:null};save();go('app')}
+
+function demo(){const b=[2,2,2];const f=n=>n>20?(n%7==3?0:1):(n%5==2?0:1);const days={};for(let n=38;n>=0;n--)if(f(n))days[ago(n)]=1;
+const h={c:'hair',p:['Hair Growth Serum','Hair Gummies'],start:ago(38),base:{m:b,photo:null},days,checks:[{date:ago(31),m:[2,2,2],ir:false},{date:ago(24),m:[2,3,2],ir:false},{date:ago(17),m:[3,2,2],ir:false},{date:ago(10),m:[3,3,2],ir:false},{date:ago(3),m:[3,3,3],ir:false}]};const dd={};for(let n=17;n>=0;n--)if(n%4!=1)dd[ago(n)]=1;const a={c:'acne',p:['Salicylic Acid Face Wash'],start:ago(17),base:{m:[2,3,2],photo:null},days:dd,checks:[{date:ago(10),m:[2,3,3],ir:false},{date:ago(3),m:[3,3,3],ir:false}]};ALL={tracks:[h,a],cur:0};S=h;save();go('app')}
+
+function status(){const c=C[S.c],di=dayOf(S.start),wk=Math.ceil(di/7),ph=c.ph.find(p=>wk>=p[0]&&wk<=p[1])||c.ph[3];
+const n=Math.min(di,28);let u=0;for(let i=0;i<n;i++)if(S.days[ago(i)])u++;const cons=u/n;
+const last=S.checks.slice(-2).map(x=>avg(x.m)),delta=last.length?avg(last)-avg(S.base.m):null,ev=c.ph[3][0],lc=S.checks[S.checks.length-1];
+let t,k='',x;
+if(lc&&lc.ir){t='Please pause and check with a doctor';k='wa';x='You noted irritation or a reaction. Stop the product that seems to cause it and speak to a dermatologist or doctor before continuing.'}
+else if(wk<ev){t='Too early to judge';x=`You are in week ${wk}. The fair evaluation window starts in week ${ev}, about ${(ev-1)*7-di+1>0?(ev-1)*7-di+1:0} days from now. ${delta!==null?`So far your smoothed score is ${delta>=0?'+':''}${delta.toFixed(1)} vs baseline, but day-to-day swings are normal.`:''}`;if(cons<.6){x+=' Missing days will blur the result, so try for most days.'}}
+else if(cons<.6){t='Not a fair test yet';k='wa';x=`You used your routine on about ${Math.round(cons*100)}% of recent days. Results are hard to judge with gaps. Try 2 more consistent weeks, then re-check.`}
+else if(delta===null){t='Do a check-in';x='You are in the evaluation window. Log a weekly check-in to compare with your baseline.'}
+else if(delta>=.5){t='Signs of improvement';k='ok';x=`Your smoothed score is up ${delta.toFixed(1)} points from baseline with good consistency. Keep going.`}
+else if(delta<=-.5){t='Getting worse';k='wa';x='Your scores have dropped. Consider speaking with a dermatologist or trichologist.'}
+else{t='Little change so far';k='wa';x='With consistent use, your scores are about the same as at baseline. Consider a consult with a specialist before deciding to continue.'}
+return{c,di,wk,ph,cons,t,k,x,u,n}}
+
+function chart(){const a=[S.base.m,...S.checks.map(c=>c.m)].map(avg),n=a.length;if(n<2)return '<p class="mut">Your trend appears here after your first weekly check-in.</p>';
+const X=i=>30+i*(260/(n-1)),Y=v=>105-(v-1)*22,sm=a.map((v,i)=>avg(a.slice(Math.max(0,i-1),i+1)));
+const pl=(arr,s)=>`<polyline fill="none" stroke="var(--ac)" stroke-width="${s}" ${s<2?'stroke-dasharray="4 3" opacity=".6"':''} points="${arr.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+return `<div class="ov"><svg viewBox="0 0 320 130" width="100%" role="img" aria-label="Score trend">${[1,3,5].map(v=>`<line x1="30" x2="300" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)"/><text x="8" y="${Y(v)+3}">${v}</text>`).join('')}${pl(a,1.5)}${pl(sm,3)}${a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="var(--ac)"/><text x="${X(i)-8}" y="124">${i?'W'+i:'Start'}</text>`).join('')}</svg></div><p class="mut">Dashed: each check-in. Solid: smoothed trend, which cuts through good-day and bad-day noise.</p>`}
+
+function home(){if(!S)return welcome();const s=status(),c=s.c,tot=c.w*7,due=!S.checks.length?s.di>=7:dayOf(S.checks[S.checks.length-1].date)>=8;
+const g=[];for(let i=27;i>=0;i--){const d=ago(i),dis=d<S.start;g.push(`<button class="d ${S.days[d]?'on':''}" ${dis?'disabled':''} onclick="tg('${d}')" aria-label="${d}">${new Date(d+'T00:00').getDate()}</button>`)}
+const lc=S.checks[S.checks.length-1],lp=lc&&lc.photo;
+$(`<div class="chips" style="margin:8px 0">${ALL.tracks.map((t,i)=>`<button class="chip ${i==ALL.cur?'on':''}" onclick="sw(${i})">${C[t.c].n}</button>`).join('')}${ALL.tracks.length<Object.keys(C).length?`<button class="chip" onclick="go('setup')">+ Add routine</button>`:''}</div><p class="mut">${S.p.join(', ')||''}</p>
+<h1>Day ${s.di} of ${tot}</h1><div class="bar"><i style="width:${Math.min(100,s.di/tot*100)}%"></i></div><p class="mut">Week ${s.wk} of ${c.w}. The evaluation window opens in week ${c.ph[3][0]}.</p>
+<div class="card v ${s.k}"><p class="mut">Is it working?</p><h2>${s.t}</h2><p>${s.x}</p></div>
+<div class="card"><h2>Today</h2><div class="row"><button class="btn" onclick="tg(today())">${S.days[today()]?'Done today ✓ (tap to undo)':'I used my routine today'}</button></div></div>
+<div class="card"><h2>Your timeline: what is normal now</h2><div class="tl">${c.ph.map(p=>{const now=p===s.ph;return `<div class="ph ${now?'now':''}"><b>Weeks ${p[0]===p[1]?p[0]:p[0]+'-'+p[1]}: ${p[2]}</b>${now?'<span class="tag">You are here</span>':''}<p class="mut">${p[3]}</p></div>`}).join('')}</div><p class="mut">General guide only. Results vary from person to person.</p></div>
+<div class="card"><h2>Consistency</h2><div class="big">${Math.round(s.cons*100)}%</div><p class="mut">${s.u} of the last ${s.n} days. Forgot to tick a day? Tap it to fix it.</p><div class="grid">${g.join('')}</div></div>
+<div class="card"><h2>Progress</h2>${chart()}${S.base.photo||lp?`<div class="imgs">${S.base.photo?`<figure><img src="${S.base.photo}" alt="Baseline">Baseline</figure>`:''}${lp?`<figure><img src="${lp}" alt="Latest">Latest check-in</figure>`:''}</div>`:''}</div>
+<div class="card"><h2>Weekly check-in</h2>${due?'<p><b>A check-in is due.</b> It takes 30 seconds.</p>':'<p class="mut">You can do one any time, but weekly works best.</p>'}
+${ci?`${c.m.map((m,i)=>rateRow(m,c.lo,F.m[i],`fm.bind(null,${i})`)).join('')}<p><label><input type="checkbox" ${F.ir?'checked':''} onchange="F.ir=this.checked"> I have noticed irritation, redness or a reaction</label></p><p><input type="file" accept="image/*" onchange="fp(this)"> <span class="mut">optional photo</span></p><div class="row"><button class="btn" onclick="ck()">Save check-in</button><button class="btn g" onclick="ci=false;home()">Cancel</button></div>`:`<button class="btn ${due?'':'g'}" onclick="ci=true;F={m:[0,0,0],ir:false,photo:null};home()">Start check-in</button>`}</div>
+<p class="mut" style="text-align:center"><a href="#" onclick="rm();return false">Remove this routine</a> · <a href="#" onclick="rs();return false">Reset everything</a><br>Data stays on this device. General guidance only, not medical advice.</p>`)}
+function sw(i){ALL.cur=i;S=ALL.tracks[i];ci=false;save();home()}
+function rm(){if(!confirm('Remove this routine?'))return;ALL.tracks.splice(ALL.cur,1);if(!ALL.tracks.length){S=null;ALL=null;try{localStorage.removeItem(K)}catch(e){}go('welcome');return}ALL.cur=0;S=ALL.tracks[0];save();home()}
+function tg(d){if(d<S.start)return;S.days[d]?delete S.days[d]:S.days[d]=1;save();home()}
+function fm(i,v){F.m[i]=v;home()}
+function fp(el){if(el.files[0])photo(el.files[0],d=>{F.photo=d})}
+function ck(){if(F.m.includes(0)){alert('Please rate all three items.');return}S.checks.push({date:today(),m:F.m,ir:F.ir,photo:F.photo});ci=false;save();home()}
+function rs(){if(confirm('Delete everything and start over?')){S=null;ALL=null;D={c:null,p:[],b:[0,0,0],photo:null};try{localStorage.removeItem(K)}catch(e){}go('welcome')}}
+function go(v){if(location.hash.slice(1)==v)route();else location.hash=v}
+function route(){const h=location.hash.slice(1);window.scrollTo(0,0);if(h=='setup')setup();else if(h=='welcome'||(!h&&!S))welcome();else home()}
+window.addEventListener('hashchange',route);route();
+</script></body></html>
